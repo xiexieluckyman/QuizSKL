@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Bab Larutan Elektrolit dan Sifat Koligatif Larutan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(-45deg, #FF9A9E, #FECFEF, #A1C4FD, #C2E9FB);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Premium */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            background: #ffffff;
+        }
+
+        /* Hover states for specific buttons */
+        .hover-pre:hover { border-color: #60a5fa; color: #2563eb; }
+        .hover-post:hover { border-color: #f472b6; color: #db2777; }
+
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center p-4 min-h-screen">
+
+    <!-- APP WRAPPER -->
+    <div id="app" class="w-full max-w-4xl mx-auto relative my-auto py-8">
+
+        <!-- ================= VIEW: LOGIN ================= -->
+        <div id="view-login" class="glass-card rounded-[2.5rem] p-8 md:p-14 text-center max-w-xl mx-auto fade-in shadow-2xl">
+            <div class="mb-10">
+                <div class="w-24 h-24 bg-gradient-to-tr from-blue-500 to-purple-600 rounded-[2rem] mx-auto mb-6 flex items-center justify-center shadow-xl transform rotate-3 hover:rotate-0 transition-transform">
+                    <span class="text-5xl text-white">🧪</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-purple-700 mb-3 leading-tight">
+                    Kuis Bab Larutan Elektrolit & Sifat Koligatif
+                </h1>
+                <p class="text-gray-500 font-semibold tracking-wide text-lg">Fase F - Kelas XII</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="relative">
+                    <input type="text" id="username" placeholder="Ketik nama lengkapmu di sini..." 
+                           class="w-full px-6 py-5 rounded-2xl border-2 border-white bg-white/60 focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-100 transition-all outline-none text-center text-lg font-bold text-gray-800 placeholder-gray-400 shadow-inner">
+                </div>
+                <button onclick="login()" class="w-full bg-gray-900 hover:bg-black text-white font-bold py-5 px-8 rounded-2xl transform transition-all hover:scale-[1.02] active:scale-95 shadow-xl text-lg flex items-center justify-center gap-2">
+                    Mulai Belajar <span>✨</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= VIEW: DASHBOARD ================= -->
+        <div id="view-dashboard" class="hidden fade-in flex flex-col items-center w-full">
+            
+            <!-- Header Profil -->
+            <div class="glass-card rounded-[2rem] p-6 mb-8 flex justify-between items-center w-full max-w-3xl">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-2xl shadow-md" id="avatar-initial">
+                        S
+                    </div>
+                    <div class="text-left">
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">Halo, <span id="display-name" class="text-purple-600">Siswa</span>!</h2>
+                        <p class="text-sm md:text-base text-gray-500 font-medium">Pilih evaluasi yang ingin kamu kerjakan.</p>
+                    </div>
+                </div>
+                <button onclick="logout()" class="text-sm font-bold text-gray-400 hover:text-red-500 bg-white/60 hover:bg-white px-5 py-3 rounded-xl transition-all shadow-sm">
+                    Keluar
+                </button>
+            </div>
+
+            <!-- Tombol Leaderboard -->
+            <div class="w-full max-w-2xl mb-8 flex justify-center">
+                <button onclick="showLeaderboard()" class="bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-white font-extrabold py-4 px-8 rounded-2xl shadow-lg transform transition-all hover:-translate-y-1 flex items-center gap-3 text-lg border-2 border-yellow-300/50 w-full sm:w-auto">
+                    <span class="text-2xl">🏆</span> Lihat Papan Peringkat
+                </button>
+            </div>
+
+            <!-- Quiz Layout Center -->
+            <div class="w-full max-w-2xl flex flex-col gap-6" id="quiz-layout">
+                
+                <!-- Baris 1: Pre 1 & Post 1 -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full">
+                    <button onclick="openTokenModal('pre-1')" class="glass-btn hover-pre flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">📝</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-blue-600">Pre-Test 1</span>
+                    </button>
+                    <button onclick="openTokenModal('post-1')" class="glass-btn hover-post flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">🎯</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-pink-600">Post-Test 1</span>
+                    </button>
+                </div>
+
+                <!-- Baris 2: Asesmen Diagnostik -->
+                <button onclick="openTokenModal('diag')" class="w-full bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 hover:bg-gradient-to-l text-white rounded-2xl p-6 shadow-xl transform transition-all hover:scale-[1.01] text-center group relative overflow-hidden border border-orange-300">
+                    <span class="block text-4xl mb-2 group-hover:scale-110 transition-transform animate-pulse">🌟</span>
+                    <span class="font-extrabold text-xl md:text-2xl tracking-wide drop-shadow-md">Asesmen Diagnostik</span>
+                    <span class="block text-sm md:text-base font-medium text-orange-100 mt-1">Sifat Koligatif Larutan</span>
+                </button>
+
+                <!-- Baris 3: Pre 2 & Post 2 -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full">
+                    <button onclick="openTokenModal('pre-2')" class="glass-btn hover-pre flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">📝</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-blue-600">Pre-Test 2</span>
+                    </button>
+                    <button onclick="openTokenModal('post-2')" class="glass-btn hover-post flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">🎯</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-pink-600">Post-Test 2</span>
+                    </button>
+                </div>
+
+                <!-- Baris 4: Pre 3 & Post 3 -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full">
+                    <button onclick="openTokenModal('pre-3')" class="glass-btn hover-pre flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">📝</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-blue-600">Pre-Test 3</span>
+                    </button>
+                    <button onclick="openTokenModal('post-3')" class="glass-btn hover-post flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">🎯</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-pink-600">Post-Test 3</span>
+                    </button>
+                </div>
+
+                <!-- Baris 5: Pre 4 & Post 4 -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full">
+                    <button onclick="openTokenModal('pre-4')" class="glass-btn hover-pre flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">📝</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-blue-600">Pre-Test 4</span>
+                    </button>
+                    <button onclick="openTokenModal('post-4')" class="glass-btn hover-post flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">🎯</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-pink-600">Post-Test 4</span>
+                    </button>
+                </div>
+
+                <!-- Baris 6: Pre 5 & Post 5 -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full mb-10">
+                    <button onclick="openTokenModal('pre-5')" class="glass-btn hover-pre flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">📝</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-blue-600">Pre-Test 5</span>
+                    </button>
+                    <button onclick="openTokenModal('post-5')" class="glass-btn hover-post flex-1 rounded-2xl p-5 text-center group flex flex-col items-center justify-center">
+                        <span class="block text-3xl mb-3 group-hover:scale-110 transition-transform">🎯</span>
+                        <span class="font-bold text-gray-700 text-lg group-hover:text-pink-600">Post-Test 5</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW: QUIZ ENGINE ================= -->
+        <div id="view-quiz" class="hidden fade-in h-[90vh] flex flex-col w-full max-w-4xl mx-auto">
+            <!-- Header Soal -->
+            <div class="glass-card rounded-[1.5rem] p-4 flex justify-between items-center z-10 relative mb-4 shrink-0">
+                <button onclick="backToDashboardFromQuiz()" class="text-gray-500 hover:text-red-500 font-bold flex items-center bg-white px-4 py-2 rounded-xl shadow-sm transition-all text-sm md:text-base">
+                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Tutup
+                </button>
+                <h2 id="quiz-title" class="font-extrabold text-base md:text-xl text-gray-800 text-center flex-1 mx-2 md:mx-4 truncate">Nama Kuis</h2>
+                <div class="bg-gray-900 text-white px-3 md:px-4 py-2 rounded-xl text-xs md:text-sm font-bold shadow-md whitespace-nowrap">
+                    <span id="current-question-num">1</span> / <span id="total-questions">5</span>
+                </div>
+            </div>
+
+            <!-- Konten Soal (FIXED: justify-start agar tidak terpotong di atas) -->
+            <div class="glass-card rounded-[1.5rem] p-5 md:p-8 flex-1 overflow-y-auto custom-scroll relative mb-4 flex flex-col justify-start">
+                <div id="quiz-content-area" class="w-full max-w-3xl mx-auto mt-2">
+                    <!-- Pertanyaan & Pilihan disuntikkan di sini -->
+                </div>
+                
+                <!-- Hasil Akhir -->
+                <div id="quiz-result-area" class="hidden text-center py-10 w-full max-w-md mx-auto my-auto">
+                    <div class="w-24 h-24 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-inner">
+                        🎉
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-gray-800 mb-2">Evaluasi Selesai!</h2>
+                    <p class="text-gray-500 mb-8 font-medium">Kerja yang sangat luar biasa, <span class="student-name-result text-gray-800 font-bold"></span>.</p>
+                    
+                    <div class="bg-white rounded-3xl p-8 mb-8 shadow-xl border border-gray-100 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-400 to-blue-500"></div>
+                        <p class="text-sm text-gray-400 font-bold mb-2 uppercase tracking-widest">Skor Akhir</p>
+                        <p id="final-score" class="text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-gray-800 to-gray-500">100</p>
+                    </div>
+                    
+                    <button onclick="backToDashboard()" class="w-full bg-gray-900 hover:bg-black text-white font-bold py-4 px-8 rounded-2xl transition-all shadow-lg transform hover:scale-[1.02]">
+                        Simpan & Kembali
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigasi Soal -->
+            <div id="quiz-footer" class="flex justify-between items-center glass-card rounded-[1.5rem] p-4 shrink-0">
+                <button id="btn-prev" onclick="prevQuestion()" class="px-4 md:px-6 py-3 md:py-4 rounded-xl font-bold text-gray-500 bg-white hover:bg-gray-50 transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm text-sm md:text-base">
+                    ← Sebelumnya
+                </button>
+                <button id="btn-next" onclick="nextQuestion()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 md:py-4 px-6 md:px-8 rounded-xl transition-all shadow-md transform hover:translate-x-1 text-sm md:text-base">
+                    Selanjutnya →
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= VIEW: LEADERBOARD ================= -->
+        <div id="view-leaderboard" class="hidden fade-in w-full max-w-3xl mx-auto flex flex-col min-h-[80vh]">
+            <div class="glass-card rounded-[2rem] p-6 md:p-10 relative flex-1">
+                <button onclick="backToDashboard()" class="absolute top-6 left-6 text-gray-500 hover:text-gray-800 font-bold flex items-center bg-white px-4 py-2 rounded-xl shadow-sm transition-all text-sm">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                    Kembali
+                </button>
+                
+                <div class="text-center mt-12 md:mt-6 mb-10">
+                    <span class="text-5xl block mb-4">🏆</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-2">Papan Peringkat</h2>
+                    <p class="text-gray-500 font-medium">Akumulasi Skor Total (Satu Bab)</p>
+                </div>
+
+                <div id="leaderboard-content" class="w-full">
+                    <!-- Konten Leaderboard akan di-generate oleh JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= TOKEN MODAL ================= -->
+    <div id="token-modal" class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="bg-white/95 backdrop-blur-xl rounded-[2.5rem] p-8 max-w-sm w-full shadow-2xl transform scale-95 transition-transform duration-300 border border-white" id="token-modal-content">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 bg-gradient-to-br from-gray-100 to-gray-200 text-gray-600 rounded-[1.5rem] flex items-center justify-center mx-auto mb-5 text-4xl shadow-inner rotate-3">
+                    🔑
+                </div>
+                <h3 id="modal-quiz-title" class="text-2xl font-extrabold text-gray-800 mb-1">Nama Kuis</h3>
+                <p class="text-sm text-gray-500 font-medium mt-2">Masukkan token rahasia untuk akses.</p>
+            </div>
+            
+            <div class="relative mb-8">
+                <input type="text" id="token-input" placeholder="• • •" maxlength="3" class="w-full text-center tracking-[1em] font-mono text-4xl px-4 py-4 rounded-2xl border-2 border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-100 transition-all outline-none font-bold text-gray-800">
+                <p id="token-error" class="absolute -bottom-6 left-0 right-0 text-center text-sm font-bold text-red-500 hidden opacity-0 transition-opacity">Token Salah!</p>
+            </div>
+            
+            <div class="flex gap-3">
+                <button onclick="closeTokenModal()" class="flex-1 bg-white border-2 border-gray-200 hover:bg-gray-50 hover:border-gray-300 text-gray-600 font-bold py-4 px-4 rounded-xl transition-all text-lg">
+                    Batal
+                </button>
+                <button onclick="validateToken()" class="flex-1 bg-gray-900 hover:bg-black text-white font-bold py-4 px-4 rounded-xl transition-all shadow-lg transform hover:scale-[1.02] text-lg">
+                    Buka
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- FIREBASE INIT (CLOUD DATABASE) ---
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        let firestoreUser = null;
+
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("Auth error:", error);
+            }
+        };
+        initAuth();
+
+        onAuthStateChanged(auth, (user) => {
+            firestoreUser = user;
+            if (user) {
+                // Subscribe to public leaderboard data (Real-time sync)
+                const lbRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+                onSnapshot(lbRef, (snapshot) => {
+                    let newLeaderboardDB = {};
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        if (data.users) {
+                            Object.keys(data.users).forEach(uname => {
+                                newLeaderboardDB[uname] = data.users[uname];
+                            });
+                        }
+                    });
+                    leaderboardDB = newLeaderboardDB;
+                    
+                    // Refresh UI if leaderboard is open
+                    if(!document.getElementById('view-leaderboard').classList.contains('hidden')) {
+                        showLeaderboard();
+                    }
+                }, (error) => {
+                    console.error("Leaderboard sync error", error);
+                });
+            }
+        });
+
+        async function saveToFirestore() {
+            if (!firestoreUser) return;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard', firestoreUser.uid);
+                await setDoc(docRef, {
+                    users: {
+                        [currentUser]: leaderboardDB[currentUser]
+                    },
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (e) {
+                console.error("Error saving to cloud", e);
+            }
+        }
+
+        // --- DATA & STATE APP ---
+        let currentUser = "";
+        let selectedQuizId = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; 
+
+        // Database Global Leaderboard
+        let leaderboardDB = {}; 
+
+        // Database Super Lengkap Sesuai Dokumen
+        const quizData = {
+            "pre-1": {
+                title: "Pre-Test 1", token: "111",
+                questions: [
+                    { text: "Senyawa yang terbentuk melalui mekanisme serah terima elektron antar atom sehingga menghasilkan partikel bermuatan kation dan anion yang terikat gaya elektrostatik kuat disebut...", options: ["Senyawa Kovalen Nonpolar", "Senyawa Kovalen Polar", "Senyawa lonik", "Senyawa Logam Murni"], answer: 2 },
+                    { text: "Zat di bawah ini yang di dalam struktur kristal padatannya sama sekali tidak dapat menghantarkan arus listrik, namun ketika dilelehkan atau dilarutkan ke dalam air akan berubah menjadi konduktor listrik yang sangat baik adalah...", options: ["Gula Pasir (C12H22O11)", "Garam Dapur (NaCl)", "Logam Tembaga (Cu)", "Alkohol Murni (C2H5OH)"], answer: 1 },
+                    { text: "Penyebab utama kelompok logam murni, seperti kabel tembaga, mampu menghantarkan arus listrik dengan sangat kuat pada fase padatannya adalah karena adanya...", options: ["Aliran molekul air di dalam pori-pori logam", "Ion-ion positif yang bergerak bebas mengelilingi inti", "Lautan elektron valensi yang bebas bergerak (delokalisasi elektron)", "Pemutusan ikatan kovalen secara mendadak"], answer: 2 },
+                    { text: "Ketika gula pasir (C12H22O11) dimasukkan ke dalam air dan diaduk hingga larut secara homogen, molekul gula tersebut akan...", options: ["Pecah menjadi ion positif dan ion negatif", "Tetap bertahan sebagai molekul netral yang hanya dikelilingi air", "Mengalami reaksi disosiasi menghasilkan gas hidrogen", "Berubah wujud menjadi partikel senyawa ionik baru"], answer: 1 },
+                    { text: "Larutan di bawah ini yang diprediksi memiliki distribusi muatan tidak merata akibat perbedaan keelektronegatifan antar atomnya sehingga membentuk kutub kutub parsial (senyawa kovalen polar) adalah...", options: ["Larutan Benzena", "Larutan Minyak Tanah", "Larutan Asam Klorida (HCl)", "Larutan Gas Oksigen (O2)"], answer: 2 }
+                ]
+            },
+            "post-1": {
+                title: "Post-Test 1", token: "111",
+                questions: [
+                    { text: "Siswa melakukan praktikum nyata menguji daya hantar listrik larutan X. Hasil pengamatan fisik menunjukkan lampu menyala sangat terang dan muncul gelembung gas melimpah. Kesimpulan yang paling valid adalah...", options: ["Zat X tidak terurai menjadi ion di dalam air", "Zat X terurai sebagian kecil menjadi molekul netral", "Zat X terionisasi sempurna menjadi ion-ion bebas bermuatan", "Larutan X tergolong zat nonelektrolit"], answer: 2 },
+                    { text: "Perhatikan persamaan reaksi berikut: CH3COOH(aq) ⇌ CH3COO-(aq) + H+(aq). Keberadaan tanda panah bolak-balik mengindikasikan bahwa di dalam air zat tersebut...", options: ["Mengalami ionisasi sempurna", "Terurai sebagian kecil saja menjadi ion, sisanya bertahan netral", "Mengalami pengendapan total", "Tidak bereaksi sama sekali dengan pelarut"], answer: 1 },
+                    { text: "Dalam praktikum nyata, mengapa Safety Guard diwajibkan menyemprot elektroda karbon dengan aquades dan mengeringkannya setiap kali berpindah sampel?", options: ["Agar elektroda karbon tidak berkarat", "Menaikkan tegangan listrik baterai", "Menghindari kontaminasi silang (cross-contamination) sisa zat sebelumnya", "Agar lampu bohlam tidak pecah"], answer: 2 },
+                    { text: "Zat di bawah ini yang jika diuji diprediksi tidak akan menghasilkan gelembung sama sekali dan lampu tetap mati total adalah...", options: ["Larutan Garam Dapur", "Larutan Asam Sulfat Aki", "Larutan Alkohol 70% (C2H5OH)", "Larutan Kalium Hidrosida Sabun"], answer: 2 },
+                    { text: "Ditinjau dari konsep partikel pembawa muatan listrik, zat yang menghantarkan listrik melalui pergerakan ion-ion bebas disebut konduktor...", options: ["Elektronik", "Elektrolitik", "Metalik", "Magnetik"], answer: 1 }
+                ]
+            },
+            "diag": {
+                title: "Asesmen Diagnostik Sifat Koligatif", token: "123",
+                questions: [
+                    { text: "Seorang laboran melarutkan sebanyak 8 gram kristal natrium hidroksida (NaOH, Mr=40 g/mol) ke dalam labu takar hingga volume mencapai 500 mL. Nilai Molaritas larutan tersebut adalah...", options: ["0,1 M", "0,2 M", "0,4 M", "0,8 M"], answer: 2 },
+                    { text: "Ke dalam wadah berisi 250 gram air murni, dilarutkan sebanyak 30 gram serbuk urea (Mr=60 g/mol). Nilai Molalitas larutan urea yang terbentuk adalah...", options: ["1,0 m", "2,0 m", "0,5 m", "4,0 m"], answer: 1 },
+                    { text: "Sediaan larutan dibuat dengan mencampurkan 2 mol zat glukosa ke dalam 8 mol pelarut air murni. Nilai Fraksi Mol dari zat terlarut glukosa di dalam larutan tersebut adalah...", options: ["0,20", "0,25", "0,80", "0,10"], answer: 0 },
+                    { text: "Perbedaan mendasar yang paling tepat antara Molaritas (M) dan Molalitas (m) terletak pada komponen pembaginya, yaitu...", options: ["Molaritas menggunakan massa larutan, Molalitas volume larutan", "Molaritas menggunakan volume pelarut murni, Molalitas massa larutan", "Molaritas menggunakan volume total larutan (Liter), Molalitas massa pelarut murni (kg)", "Keduanya memiliki komponen pembagi yang sama"], answer: 2 },
+                    { text: "Jika diketahui fraksi mol zat terlarut dari larutan alkohol dalam air adalah 0,15, maka besarnya nilai fraksi mol dari pelarut air adalah...", options: ["0,15", "0,50", "0,85", "1,15"], answer: 2 }
+                ]
+            },
+            "pre-2": {
+                title: "Pre-Test 2", token: "222",
+                questions: [
+                    { text: "Sifat koligatif larutan merupakan sifat fisis larutan yang secara teoretis dan eksperimental hanya dipengaruhi oleh...", options: ["Jenis dan warna zat kimia", "Jumlah atau kuantitas partikel zat terlarut di dalam sistem", "Tingkat keasaman (pH) pelarut murni", "Jenis ikatan kimia internal"], answer: 1 },
+                    { text: "Penambahan zat terlarut yang sifatnya sukar menguap ke dalam pelarut cair murni akan mengakibatkan fenomena...", options: ["Kenaikan tekanan uap jenuh", "Penurunan tekanan uap jenuh larutan (ΔP)", "Penurunan titik didih", "Pembekuan lebih cepat pada suhu tinggi"], answer: 1 },
+                    { text: "Titik didih normal air murni adalah 100°C. Jika dimasukkan gula, suhu pendidihan larutan diprediksi akan...", options: ["Tetap pada suhu 100°C", "Turun di bawah 100°C", "Naik di atas suhu 100°C", "Langsung membeku seketika"], answer: 2 },
+                    { text: "Suatu pelarut murni air membeku pada 0°C. Jika dicampur dengan zat terlarut, larutan akan membeku pada...", options: ["Suhu yang lebih rendah dari 0°C (minus)", "Suhu yang tepat sama dengan 0°C", "Suhu yang lebih tinggi dari 0°C", "Suhu tak terhingga"], answer: 0 },
+                    { text: "Nilai konstanta kenaikan titik didih molal (Kb) dan penurunan titik beku molal (Kf) besarnya bersifat spesifik dan bergantung pada...", options: ["Rumus molekul zat terlarut", "Jenis zat pelarut yang digunakan", "Merek termometer", "Volume larutan"], answer: 1 }
+                ]
+            },
+            "post-2": {
+                title: "Post-Test 2", token: "222",
+                questions: [
+                    { text: "Eksperimen: Air murni (Tf = 0,00°C), Larutan Glukosa (Tf = -0,18°C), Larutan NaCl (Tf = -0,36°C). Mengapa NaCl mendrop titik beku dua kali lebih besar dibanding glukosa?", options: ["Garam menarik panas lab", "Garam dapur terionisasi menjadi 2 ion, jumlah partikel melipat ganda", "Glukosa berat molekulnya lebih besar", "Garam merusak struktur air permanen"], answer: 1 },
+                    { text: "Di negara iklim dingin, penaburan serbuk garam ke atas lapisan salju tebal bertujuan untuk...", options: ["Menambah gesekan ban mobil", "Menurunkan titik beku salju sehingga mencair di bawah 0°C", "Menaikkan titik didih es", "Mencegah salju kotor"], answer: 1 },
+                    { text: "Di antara larutan nonelektrolit berikut, yang diprediksi memiliki nilai titik didih paling tinggi adalah...", options: ["Larutan Urea 0,1 m", "Larutan Glukosa 0,2 m", "Larutan Sukrosa 0,5 m", "Larutan Sukrosa 0,1 m"], answer: 2 },
+                    { text: "Berdasarkan diagram P-T, perbedaan fisis utama garis didih pelarut murni air dan larutan adalah...", options: ["Garis didih larutan bergeser ke kanan (suhu lebih tinggi)", "Garis didih larutan selalu di atas pelarut murni", "Garis didih larutan tidak memiliki kemiringan", "Keduanya berhimpit pada satu garis"], answer: 0 },
+                    { text: "Zat antibeku yang paling sering ditambahkan ke air radiator mobil di negara empat musim adalah...", options: ["Asam Asetat Pekat", "Etilen Glikol (C2H6O2)", "Natrium Klorida Padat", "Alkohol Monohidrat"], answer: 1 }
+                ]
+            },
+            "pre-3": {
+                title: "Pre-Test 3", token: "333",
+                questions: [
+                    { text: "Peristiwa perpindahan molekul pelarut dari larutan hipotonis ke hipertonis melalui membran semipermeabel disebut...", options: ["Difusi Gas", "Osmosis", "Filtrasi Tekanan", "Sedimentasi Partikel"], answer: 1 },
+                    { text: "Membran yang karakteristiknya hanya mampu dilalui pelarut kecil dan menahan partikel zat terlarut besar dinamakan...", options: ["Membran Impermeabel", "Membran Semipermeabel", "Membran Poros Berpori", "Membran Filter Makro"], answer: 1 },
+                    { text: "Dua larutan terpisah dikatakan isotonis apabila memiliki nilai...", options: ["Volume total yang sama", "Kadar pH yang identik", "Tekanan osmosis (π) yang sama besar", "Berat massa terlarut berimbang"], answer: 2 },
+                    { text: "Jika sel darah merah dimasukkan ke dalam akuades murni (sangat hipotonis), maka hal yang terjadi adalah...", options: ["Sel darah mengkerut", "Air masuk secara osmosis hingga sel menggembung dan pecah (lisis)", "Sel tidak berubah", "Sel mengendap menjadi kristal"], answer: 1 },
+                    { text: "Kondisi sel tumbuhan kehilangan air masif sehingga membran plasma terkelupas dari dinding sel akibat lingkungan luar yang pekat disebut...", options: ["Turgiditas Maksimal", "Plasmolisis", "Krenasi Sel", "Lisis Selular"], answer: 1 }
+                ]
+            },
+            "post-3": {
+                title: "Post-Test 3", token: "333",
+                questions: [
+                    { text: "Tanaman pembatas jalan di area banjir rob perlahan mati. Mengapa tanaman tersebut mati ditinjau dari sifat koligatif larutan?", options: ["Akar menyerap terlalu banyak air encer", "Air laut rob bersifat hipertonis menyedot cairan sel akar keluar, memicu plasmolisis", "Garam menutupi stomata", "Akar membeku akibat air dingin"], answer: 1 },
+                    { text: "Metode teknologi memurnikan air laut menjadi air minum dengan memberikan tekanan luar melebihi tekanan osmosis dinamakan...", options: ["Osmosis Alami", "Reverse Osmosis (Osmosis Balik)", "Distilasi Bertingkat", "Kromatografi Cairan"], answer: 1 },
+                    { text: "Menaburkan garam ke tubuh lintah menyebabkan lintah mengeluarkan air berlebih dan mati. Peristiwa ini didasari konsep...", options: ["Panas eksoterm garam", "Perpindahan air keluar menuju permukaan kulit yang pekat garam secara osmosis", "Penyerapan oksigen", "Pelelehan sel akibat asam"], answer: 1 },
+                    { text: "Tekanan hidrostatik maksimum untuk menghentikan aliran migrasi spontan pelarut murni melalui membran disebut...", options: ["Tekanan Uap Larutan", "Tekanan Osmosis (π)", "Tekanan Atmosfer Standar", "Tekanan Hidrolik Manual"], answer: 1 },
+                    { text: "Cairan infus yang disuntikkan langsung ke dalam pembuluh darah pasien wajib bersifat...", options: ["Hipertonis kuat", "Hipotonis murni", "Isotonis dengan tekanan cairan internal sel darah merah", "Sangat asam"], answer: 2 }
+                ]
+            },
+            "pre-4": {
+                title: "Pre-Test 4", token: "444",
+                questions: [
+                    { text: "Rumus matematika dari Faktor Van 't Hoff yang valid adalah...", options: ["i = 1 + n · α", "i = 1 + (n - 1)α", "i = (n - 1) + 1α", "i = m · Kb · α"], answer: 1 },
+                    { text: "Jika kalsium klorida (CaCl2) terionisasi sempurna di air, besarnya jumlah ion (n) yang dimasukkan ke hitungan adalah...", options: ["n = 1", "n = 2", "n = 3", "n = 4"], answer: 2 },
+                    { text: "Urutan pemecahan masalah sains yang logis berdasarkan Strategi George Polya adalah...", options: ["Laksana Rencana → Rencana → Pahami → Periksa", "Memahami Masalah → Merencanakan Penyelesaian → Melaksanakan Rencana → Memeriksa Kembali", "Periksa → Laksana → Pahami → Rencana", "Rencana → Pahami → Eksekusi → Selesai"], answer: 1 },
+                    { text: "Pada penyelesaian kasus Tekanan Osmosis (π = M·R·T), konversi suhu Celcius ke Kelvin hukumnya adalah...", options: ["Opsional", "Wajib dilakukan karena tetapan R menggunakan satuan Kelvin", "Dilarang dilakukan", "Hanya untuk larutan nonelektrolit"], answer: 1 },
+                    { text: "Manakah di antara larutan 0,1 m berikut yang akan menunjukkan penurunan titik beku paling kecil (karena i=1)?", options: ["Larutan Garam Dapur (NaCl)", "Larutan Asam Klorida (HCl)", "Larutan Gula Urea (CO(NH2)2)", "Larutan Aluminium Sulfat"], answer: 2 }
+                ]
+            },
+            "post-4": {
+                title: "Post-Test 4", token: "444",
+                questions: [
+                    { text: "Siswa menghitung kenaikan titik didih NaCl 1 m dengan hasil 0,52°C. Letak kesalahan fatal siswa pada tahap Polya adalah...", options: ["Kesalahan perkalian dasar", "Melewatkan status NaCl sebagai elektrolit kuat yang harus dikali i=2", "Salah tetapan air", "Mengurangi nilai titik didih murni"], answer: 1 },
+                    { text: "Pada tahap Memeriksa Kembali, hasil titik beku larutan berair dihitung +1,55°C. Tindakan audit logika sainsnya adalah...", options: ["Menyetujui hasil kalkulator", "Menolak hasil, karena titik beku larutan berair harus bernilai negatif akibat adanya penurunan (ΔTf)", "Mengubah tanda saja", "Melaporkan es batu rusak"], answer: 1 },
+                    { text: "Di antara larutan berikut, yang memiliki nilai kenaikan titik didih (ΔTb) setara dengan Glukosa 0,3 m adalah...", options: ["Larutan NaCl 0,3 m", "Larutan CaCl2 0,1 m", "Larutan Urea 0,1 m", "Larutan Al2(SO4)3 0,3 m"], answer: 1 },
+                    { text: "Nilai penurunan tekanan uap larutan 2 mmHg. Jika tekanan murni awal 24 mmHg, nilai akhir (P) yang valid?", options: ["26 mmHg", "22 mmHg", "12 mmHg", "48 mmHg"], answer: 1 },
+                    { text: "Larutan garam AlCl3 memiliki konsentrasi 0,1 m dan derajat ionisasi α = 0,8. Besarnya Faktor Van 't Hoff (i) adalah...", options: ["1,0", "2,4", "3,4", "4,0"], answer: 2 }
+                ]
+            },
+            "pre-5": {
+                title: "Pre-Test 5", token: "555",
+                questions: [
+                    { text: "Es batu murni yang mengalami pelelehan normal di ruang terbuka pada tekanan standar akan mempertahankan temperaturnya konstan pada...", options: ["-10°C", "Tepat 0°C", "+4°C", "+10°C"], answer: 1 },
+                    { text: "Jika adonan es krim direndam dalam boks es batu biasa tanpa zat tambahan, hal yang terjadi pada adonan adalah...", options: ["Membeku instan 2 menit", "Tidak akan pernah membeku karena titik beku adonan susu di bawah 0°C", "Menguap habis", "Terpisah jadi minyak murni"], answer: 1 },
+                    { text: "Garam yang paling direkomendasikan dalam proyek kriogenik tradisional karena kristalnya kasar dan lambat larut adalah...", options: ["Garam Meja Halus", "Garam Krosok (Garam Kasar)", "Garam Inggris", "Garam Diet"], answer: 1 },
+                    { text: "Mengapa kalian dibebaskan menciptakan inovasi di luar es krim biasa (Sorbet, Yogurt, dll) pada proyek pembekuan manual ini?", options: ["Garam hanya bereaksi pada buah", "Karena semua produk tersebut emulsi cair yang pembekuannya memanfaatkan penurunan titik beku (ΔTf)", "Agar biaya mahal", "Karena selera guru"], answer: 1 },
+                    { text: "Alat konduktor panas terbaik sebagai wadah internal penampung adonan dessert agar transfer kalor cepat adalah...", options: ["Baskom Plastik", "Gelas Kaca Borosilikat", "Kaleng Berbahan Aluminium/Stainless Steel", "Wadah Kayu"], answer: 2 }
+                ]
+            },
+            "post-5": {
+                title: "Post-Test 5", token: "555",
+                questions: [
+                    { text: "Berdasarkan prinsip kimia fisis, alasan ilmiah penaburan garam mampu mendrop suhu es batu hingga -10°C adalah...", options: ["Menyerap gas nitrogen", "Garam larut, menurunkan titik lebur es drastis. Es mencair dengan memaksa menyedot kalor dari adonan, adonan membeku", "Memicu reaksi eksotermik", "Merekatkan es batu"], answer: 1 },
+                    { text: "Akibat fisis jika takaran garam krosok dikurangi menjadi hanya setengah volume adalah...", options: ["Drop suhu cepat", "Penurunan titik beku tak maksimal, tak cukup dingin untuk adonan, waktu pengguncangan lama/gagal", "Dessert sangat manis", "Kaleng aluminium retak"], answer: 1 },
+                    { text: "Mengapa air lelehan es bercampur garam tak boleh bocor masuk ke dalam adonan manis?", options: ["Merusak estetika warna", "Mengandung ion Na+ dan Cl- bebas berkonsentrasi tinggi, merusak rasa menjadi asin pekat", "Membakar adonan gosong", "Memutus arus listrik statis"], answer: 1 },
+                    { text: "Mengapa pengguncangan wadah kaleng dalam boks es harus berkala dan terus-menerus?", options: ["Gaya magnet buatan", "Meratakan transfer kalor & memperkecil ukuran kristal es adonan agar tekstur dessert sangat lembut", "Variasi gerakan agar tidak ngantuk", "Mencegah garam menguap"], answer: 1 },
+                    { text: "Setelah es batu ditaburi garam, mencair lebih cepat namun suhu justru drop di bawah 0°C. Kesimpulan termodinamikanya:", options: ["Melepaskan panas ke udara", "Merupakan proses endotermik yang menyedot energi panas dari sistem internal boks dan kaleng", "Es hilang kemampuan fisis", "Garam musnahkan energi"], answer: 1 }
+                ]
+            }
+        };
+
+        const uiMapping = {
+            'pre-1': 'Pre-Test 1', 'post-1': 'Post-Test 1',
+            'diag': 'Asesmen Diagnostik',
+            'pre-2': 'Pre-Test 2', 'post-2': 'Post-Test 2',
+            'pre-3': 'Pre-Test 3', 'post-3': 'Post-Test 3',
+            'pre-4': 'Pre-Test 4', 'post-4': 'Post-Test 4',
+            'pre-5': 'Pre-Test 5', 'post-5': 'Post-Test 5'
+        };
+
+        // --- CORE LOGIC ---
+        function switchView(viewId) {
+            ['view-login', 'view-dashboard', 'view-quiz', 'view-leaderboard'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo(0, 0); // Scroll ke atas saat ganti halaman
+        }
+
+        function login() {
+            const input = document.getElementById('username').value.trim();
+            if(!input) {
+                const box = document.getElementById('username');
+                box.classList.remove('shake');
+                void box.offsetWidth; 
+                box.classList.add('shake');
+                return;
+            }
+            currentUser = input;
+            
+            // Inisialisasi DB User jika belum ada
+            if(!leaderboardDB[currentUser]) {
+                leaderboardDB[currentUser] = {};
+            }
+
+            document.getElementById('display-name').innerText = currentUser;
+            document.getElementById('avatar-initial').innerText = currentUser.charAt(0).toUpperCase();
+            switchView('view-dashboard');
+        }
+
+        function logout() {
+            currentUser = "";
+            document.getElementById('username').value = "";
+            switchView('view-login');
+        }
+
+        // --- TOKEN LOGIC ---
+        function openTokenModal(id) {
+            selectedQuizId = id;
+            document.getElementById('modal-quiz-title').innerText = uiMapping[id];
+            const input = document.getElementById('token-input');
+            const errorMsg = document.getElementById('token-error');
+            
+            input.value = "";
+            input.classList.remove('border-red-500', 'bg-red-50');
+            errorMsg.classList.add('hidden', 'opacity-0');
+            
+            const modal = document.getElementById('token-modal');
+            const content = document.getElementById('token-modal-content');
+            
+            modal.classList.remove('hidden');
+            void modal.offsetWidth; 
+            modal.classList.remove('opacity-0');
+            content.classList.remove('scale-95');
+            
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function closeTokenModal() {
+            const modal = document.getElementById('token-modal');
+            const content = document.getElementById('token-modal-content');
+            
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
+
+        function validateToken() {
+            const inputVal = document.getElementById('token-input').value.trim();
+            const correctToken = quizData[selectedQuizId].token;
+            const inputEl = document.getElementById('token-input');
+            const errorMsg = document.getElementById('token-error');
+
+            if(inputVal === correctToken) {
+                closeTokenModal();
+                setTimeout(() => { startQuiz(selectedQuizId); }, 300);
+            } else {
+                inputEl.classList.add('border-red-500', 'bg-red-50', 'shake');
+                errorMsg.classList.remove('hidden');
+                setTimeout(() => errorMsg.classList.remove('opacity-0'), 10);
+                setTimeout(() => inputEl.classList.remove('shake'), 400);
+            }
+        }
+
+        // --- QUIZ LOGIC ---
+        function startQuiz(quizId) {
+            currentQuestionIndex = 0;
+            if(!userAnswers[quizId]) userAnswers[quizId] = {};
+            
+            document.getElementById('quiz-title').innerText = uiMapping[quizId];
+            document.getElementById('total-questions').innerText = quizData[quizId].questions.length;
+            
+            document.getElementById('quiz-content-area').classList.remove('hidden');
+            document.getElementById('quiz-result-area').classList.add('hidden');
+            document.getElementById('quiz-footer').classList.remove('hidden');
+
+            renderQuestion();
+            switchView('view-quiz');
+        }
+
+        function renderQuestion() {
+            const quiz = quizData[selectedQuizId];
+            const q = quiz.questions[currentQuestionIndex];
+            const container = document.getElementById('quiz-content-area');
+            
+            document.getElementById('current-question-num').innerText = currentQuestionIndex + 1;
+            
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            const btnNext = document.getElementById('btn-next');
+            if(currentQuestionIndex === quiz.questions.length - 1) {
+                btnNext.innerText = "Selesai & Kumpulkan";
+                btnNext.className = "bg-green-500 hover:bg-green-600 text-white font-extrabold py-3 md:py-4 px-6 md:px-8 rounded-xl transition-all shadow-lg transform hover:scale-[1.02] text-sm md:text-base";
+            } else {
+                btnNext.innerText = "Selanjutnya →";
+                btnNext.className = "bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3 md:py-4 px-6 md:px-8 rounded-xl transition-all shadow-md transform hover:translate-x-1 text-sm md:text-base";
+            }
+
+            let optionsHtml = '';
+            const labels = ['A', 'B', 'C', 'D'];
+            
+            q.options.forEach((opt, index) => {
+                const isSelected = userAnswers[selectedQuizId][currentQuestionIndex] === index;
+                const activeClass = isSelected 
+                    ? 'border-blue-500 bg-blue-50/50 ring-2 ring-blue-100 shadow-sm' 
+                    : 'border-gray-200 hover:border-blue-300 hover:bg-gray-50';
+                
+                optionsHtml += `
+                    <div onclick="selectOption(${index})" 
+                         class="cursor-pointer border-2 rounded-2xl p-4 md:p-5 mb-4 transition-all flex items-start group ${activeClass}">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-xl ${isSelected ? 'bg-blue-500 text-white shadow-md' : 'bg-gray-100 text-gray-500 group-hover:bg-blue-100 group-hover:text-blue-600'} font-extrabold flex items-center justify-center mr-3 md:mr-4 transition-all text-base md:text-lg">
+                            ${labels[index]}
+                        </div>
+                        <div class="pt-1.5 text-gray-700 text-base md:text-lg font-medium leading-relaxed">
+                            ${opt}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="fade-in pb-4">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-8 leading-snug">
+                        ${q.text}
+                    </h3>
+                    <div class="options-container">
+                        ${optionsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[selectedQuizId][currentQuestionIndex] = optIndex;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if(currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); }
+        }
+
+        function nextQuestion() {
+            const quiz = quizData[selectedQuizId];
+            if(userAnswers[selectedQuizId][currentQuestionIndex] === undefined) {
+                alert("Pilih jawabanmu dulu, ya!");
+                return;
+            }
+            if(currentQuestionIndex < quiz.questions.length - 1) {
+                currentQuestionIndex++; renderQuestion();
+            } else { finishQuiz(); }
+        }
+
+        function finishQuiz() {
+            const quiz = quizData[selectedQuizId];
+            let correct = 0;
+            for(let i = 0; i < quiz.questions.length; i++) {
+                if(userAnswers[selectedQuizId][i] === quiz.questions[i].answer) correct++;
+            }
+            const score = Math.round((correct / quiz.questions.length) * 100);
+            
+            // SIMPAN SKOR TERTINGGI KE LEADERBOARD DB & CLOUD
+            if(!leaderboardDB[currentUser]) leaderboardDB[currentUser] = {};
+            if(!leaderboardDB[currentUser][selectedQuizId] || score > leaderboardDB[currentUser][selectedQuizId]) {
+                leaderboardDB[currentUser][selectedQuizId] = score;
+                saveToFirestore(); // Sinkronisasi otomatis ke Internet
+            }
+            
+            document.querySelectorAll('.student-name-result').forEach(el => el.innerText = currentUser);
+            document.getElementById('final-score').innerText = score;
+            
+            document.getElementById('quiz-content-area').classList.add('hidden');
+            document.getElementById('quiz-footer').classList.add('hidden');
+            
+            const resultArea = document.getElementById('quiz-result-area');
+            resultArea.classList.remove('hidden');
+            resultArea.classList.add('fade-in');
+        }
+
+        function backToDashboardFromQuiz() {
+            if(!document.getElementById('quiz-result-area').classList.contains('hidden') || 
+               confirm("Yakin ingin menutup soal? Jawaban kamu sementara akan tersimpan.")) {
+                switchView('view-dashboard');
+            }
+        }
+
+        function backToDashboard() {
+            switchView('view-dashboard');
+        }
+
+        // --- LEADERBOARD LOGIC ---
+        function showLeaderboard() {
+            const content = document.getElementById('leaderboard-content');
+            content.innerHTML = ''; // bersihkan
+
+            // Menghitung total skor setiap siswa
+            let sortedUsers = [];
+            for (const user in leaderboardDB) {
+                let totalScore = 0;
+                let isPlayed = false;
+                for (const qId in leaderboardDB[user]) {
+                    totalScore += leaderboardDB[user][qId];
+                    isPlayed = true;
+                }
+                if (isPlayed) {
+                    sortedUsers.push({ name: user, score: totalScore });
+                }
+            }
+
+            // Jika masih kosong
+            if (sortedUsers.length === 0) {
+                content.innerHTML = `
+                    <div class="bg-gray-50 border-2 border-dashed border-gray-200 rounded-3xl p-10 text-center">
+                        <span class="text-5xl block mb-4 opacity-50">📭</span>
+                        <h3 class="text-xl font-bold text-gray-400 mb-2">Belum Ada Data</h3>
+                        <p class="text-gray-400 font-medium">Jadilah yang pertama menyelesaikan kuis dan menempati puncak klasemen!</p>
+                    </div>
+                `;
+                switchView('view-leaderboard');
+                return;
+            }
+
+            // Urutkan dari tertinggi ke terendah
+            sortedUsers.sort((a, b) => b.score - a.score);
+
+            let htmlString = '<div class="space-y-4">';
+            
+            sortedUsers.forEach((user, index) => {
+                let rankVisual = '';
+                let bgClass = 'bg-white border-gray-100 hover:border-gray-300';
+                let textClass = 'text-gray-700';
+
+                if (index === 0) {
+                    rankVisual = '<span class="text-3xl">🥇</span>';
+                    bgClass = 'bg-gradient-to-r from-yellow-100 to-amber-50 border-yellow-200 shadow-md transform hover:scale-[1.01]';
+                    textClass = 'text-yellow-700 font-extrabold';
+                } else if (index === 1) {
+                    rankVisual = '<span class="text-3xl">🥈</span>';
+                    bgClass = 'bg-gradient-to-r from-gray-100 to-slate-50 border-gray-300 shadow-sm';
+                    textClass = 'text-gray-700 font-bold';
+                } else if (index === 2) {
+                    rankVisual = '<span class="text-3xl">🥉</span>';
+                    bgClass = 'bg-gradient-to-r from-orange-100 to-amber-50 border-orange-200 shadow-sm';
+                    textClass = 'text-orange-800 font-bold';
+                } else {
+                    rankVisual = `<span class="w-8 h-8 rounded-full bg-gray-200 text-gray-500 font-bold flex items-center justify-center text-sm">${index + 1}</span>`;
+                }
+
+                htmlString += `
+                    <div class="${bgClass} border-2 rounded-2xl p-4 md:p-5 flex items-center justify-between transition-all duration-300">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 text-center flex justify-center">${rankVisual}</div>
+                            <div class="font-bold text-lg md:text-xl text-gray-800">${user.name} ${user.name === currentUser ? '<span class="text-xs bg-indigo-100 text-indigo-600 px-2 py-1 rounded-full ml-2 align-middle">Itu Kamu!</span>' : ''}</div>
+                        </div>
+                        <div class="${textClass} text-xl md:text-2xl font-black bg-white/50 px-4 py-2 rounded-xl">
+                            ${user.score} <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Pts</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            htmlString += '</div>';
+            content.innerHTML = htmlString;
+            switchView('view-leaderboard');
+        }
+
+        // --- EXPOSE FUNCTIONS TO WINDOW ---
+        window.login = login;
+        window.logout = logout;
+        window.openTokenModal = openTokenModal;
+        window.closeTokenModal = closeTokenModal;
+        window.validateToken = validateToken;
+        window.startQuiz = startQuiz;
+        window.prevQuestion = prevQuestion;
+        window.nextQuestion = nextQuestion;
+        window.selectOption = selectOption;
+        window.backToDashboard = backToDashboard;
+        window.backToDashboardFromQuiz = backToDashboardFromQuiz;
+        window.showLeaderboard = showLeaderboard;
+
+        // --- EVENT LISTENERS ---
+        document.getElementById('username').addEventListener('keypress', e => { if(e.key === 'Enter') login(); });
+        document.getElementById('token-input').addEventListener('keypress', e => { if(e.key === 'Enter') validateToken(); });
+    </script>
+</body>
+</html>
